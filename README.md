@@ -2,7 +2,7 @@
 
 [中文说明](README.zh-CN.md) · [Run on GitHub](https://github.com/Matt1919/distribution-grid-planning/actions/workflows/reproduce.yml) · [Open in Codespaces](https://codespaces.new/Matt1919/distribution-grid-planning)
 
-My 2024 undergraduate thesis compared two layouts for a 10 kV feeder. In 2026 I rebuilt both layouts and checked how they behave under the same load, wind and solar conditions. **Plan B lost less power in all 27 cases, but more cases fell below the voltage screen.**
+How much does the layout of a distribution feeder affect the power lost in its lines? My 2024 undergraduate thesis explored that question on a 33-bus, 10 kV grid with wind and solar. In 2026 I rebuilt both layouts in Python and ran them under the same 27 operating conditions.
 
 ![Two radial layouts with buses numbered 0–32. Colored branches distinguish A from B; branch 35 is common to both.](figures/topologies.png)
 
@@ -20,17 +20,13 @@ Tables 5-2 and 5-3 give a **6.33% difference in reported total cost**. Figure 5-
 
 ## 2026 · Paired power-flow check
 
-Each fixed layout serves the same demand with load at 60%, 80% or 100% of the thesis values. Wind and solar output each take 0%, 50% or 100% of rated power. The 27 combinations are equally weighted for the averages below. Each layout has 32 energized branches. A backward/forward sweep and a separate nodal AC power-balance solve check each operating point.
+Each layout has 32 energized branches. Load takes 60%, 80% or 100% of the thesis values, while wind and solar output each take 0%, 50% or 100% of rated power. A backward/forward sweep and a separate nodal AC power-balance solve check each operating point.
 
-| Default run | Plan A | Plan B |
-|---|---:|---:|
-| Mean active loss | 152.37 kW | **114.03 kW** |
-| Lowest bus voltage across all cases | **0.8798 p.u.** | 0.8511 p.u. |
-| Cases with every bus within 0.90–1.10 p.u. | **23 / 27** | 19 / 27 |
+Averaged equally across the 27 cases, active power loss was **152.37 kW for Plan A and 114.03 kW for Plan B**. That is a **25.2% lower mean loss** for Plan B. Each line in the figure pairs the two layouts at the same operating point.
 
 ![Active feeder loss in kW for nine PV and wind combinations at each of three load levels.](figures/losses.png)
 
-At full load with wind and PV both at zero output, the most pronounced voltage drop in Plan B occurs near the end of the feeder. Each pair of points below compares the same bus in the same operating condition.
+The voltage profile below shows both layouts at full load with zero wind and solar output. The [scenario table](results/paired_flows.csv) includes voltage minima and screen results for every operating point.
 
 ![Voltage magnitude by bus for both layouts at 100% load and zero wind and solar generation, with the 0.90 p.u. screen marked.](figures/voltages.png)
 
