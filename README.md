@@ -26,11 +26,16 @@ Averaged equally across the 27 cases, active power loss was **152.37 kW for Plan
 
 ![Active feeder loss in kW for nine PV and wind combinations at each of three load levels.](figures/losses.png)
 
-The voltage profile below shows both layouts at full load with zero wind and solar output. The [scenario table](results/paired_flows.csv) includes voltage minima and screen results for every operating point.
+<details>
+<summary>Bus voltages by operating point</summary>
+
+The plot compares both layouts at full load with zero wind and solar output. The 0.90–1.10 p.u. band is a screening assumption. The [scenario table](results/paired_flows.csv) includes voltage minima and screen results for every operating point.
 
 ![Voltage magnitude by bus for both layouts at 100% load and zero wind and solar generation, with the 0.90 p.u. screen marked.](figures/voltages.png)
 
-The check uses the thesis bus loads, including zero demand at bus 32, six 150 kW generators, and a generator power factor of 0.9 with reactive injection. Branch impedances come from MATPOWER's Baran–Wu case in ohms; the power flow is solved at the thesis voltage of 10 kV. Original line lengths, thermal ratings, hourly scenarios and loss prices could not be traced to the reported costs. The voltage band is a screening assumption. The operating points have no historical probabilities assigned. The two fixed layouts are evaluated directly; rerunning the 2024 planning optimizer or reproducing its cost difference would require the missing inputs. [Case data source](https://github.com/MATPOWER/matpower/blob/master/data/case33bw.m) · [Baran & Wu (1989)](https://doi.org/10.1109/61.25627)
+</details>
+
+The check uses the thesis bus loads, including zero demand at bus 32, six 150 kW generators, and a generator power factor of 0.9 with reactive injection. Branch impedances come from MATPOWER's Baran–Wu case in ohms; the power flow is solved at the thesis voltage of 10 kV. Original line lengths, thermal ratings, hourly scenarios and loss prices could not be traced to the reported costs. The operating points have no historical probabilities assigned. The two fixed layouts are evaluated directly; rerunning the 2024 planning optimizer or reproducing its cost difference would require the missing inputs. [Case data source](https://github.com/MATPOWER/matpower/blob/master/data/case33bw.m) · [Baran & Wu (1989)](https://doi.org/10.1109/61.25627)
 
 ## Run the study
 
