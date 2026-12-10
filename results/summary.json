@@ -1,0 +1,70 @@
+{
+  "scenarios": 27,
+  "plans": {
+    "A": {
+      "mean_loss_kw": 152.36896060120975,
+      "capex": 576,
+      "loss_cost": 1334.7520948665974,
+      "total": 1910.7520948665974,
+      "bus_voltage_range_pu": [
+        0.8798258027128494,
+        1.0
+      ],
+      "screen_pass_count": 23,
+      "max_branch_kva": 4700.999795188162
+    },
+    "B": {
+      "mean_loss_kw": 114.02533004038557,
+      "capex": 576,
+      "loss_cost": 998.8618911537776,
+      "total": 1574.8618911537776,
+      "bus_voltage_range_pu": [
+        0.8511092223166248,
+        1.0
+      ],
+      "screen_pass_count": 19,
+      "max_branch_kva": 4625.7814072663505
+    }
+  },
+  "loss_to_cost_factor_wanyuan_per_mean_kw": 8.76,
+  "benchmark_cost_reduction_pct": 17.57895252948921,
+  "loss_improved_count": 27,
+  "both_within_voltage_screen": 19,
+  "active_loss_difference_range_kw": [
+    9.23828906905796,
+    76.75841523729221
+  ],
+  "max_ac_checks": {
+    "balance_error_kw": 1.8004016055783723e-09,
+    "solver_diff_pu": 7.964075859740633e-12
+  },
+  "reported_pct": 6.331101111279707,
+  "paired_loss_cost_B_over_A_range": [
+    0.7250417226307747,
+    0.7717564794794577
+  ],
+  "original_loss_cost_B_over_A": 0.8427652378132622,
+  "conditional_using_reported_capex_and_A_loss_cost": {
+    "A_total_from_parts": 220.7814,
+    "B_total_equal_weights": 202.09988048271012,
+    "saving_pct_equal_weights": 8.461545907984036,
+    "saving_pct_any_common_nonnegative_weights": [
+      7.933390143849362,
+      8.987491220328693
+    ]
+  },
+  "capital_cost_difference_implied_km_if_both_correct": 0.34137222222222224,
+  "branch_differences": {
+    "A": [
+      11,
+      30,
+      33
+    ],
+    "B": [
+      17,
+      19,
+      21
+    ]
+  },
+  "breakeven_extra_B_km": 18.660566872934435
+}
